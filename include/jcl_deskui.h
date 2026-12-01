@@ -13,10 +13,10 @@ extern "C" {
 
 typedef struct {
     const char *title;
-    int width, height;              /* logical size, scaled by the monitor's content scale */
-    void (*init)(void *user);       /* after the window and ImGui exist */
+    int         width, height;             /* logical size, scaled by the monitor's content scale */
+    void (*init)(void *user);              /* after the window and ImGui exist */
     void (*frame)(void *user, double now); /* between NewFrame and Render */
-    void (*shutdown)(void *user);   /* before ImGui and the window go away */
+    void (*shutdown)(void *user);          /* before ImGui and the window go away */
     void *user;
 } jcl_deskui_cfg_t;
 

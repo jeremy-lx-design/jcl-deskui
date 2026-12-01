@@ -8,8 +8,7 @@
 
 #include <GLFW/glfw3.h> /* also includes the system GL header */
 
-int jcl_deskui_run(const jcl_deskui_cfg_t *cfg)
-{
+int jcl_deskui_run(const jcl_deskui_cfg_t *cfg) {
     if (!glfwInit()) {
         fprintf(stderr, "glfwInit failed\n");
         return 1;
@@ -24,8 +23,8 @@ int jcl_deskui_run(const jcl_deskui_cfg_t *cfg)
     const char *glsl = "#version 130";
 #endif
 
-    float scale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor());
-    GLFWwindow *win = glfwCreateWindow((int)(cfg->width * scale), (int)(cfg->height * scale), cfg->title, NULL, NULL);
+    float       scale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor());
+    GLFWwindow *win   = glfwCreateWindow((int)(cfg->width * scale), (int)(cfg->height * scale), cfg->title, NULL, NULL);
     if (!win) {
         fprintf(stderr, "window creation failed\n");
         glfwTerminate();
